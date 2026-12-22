@@ -1,226 +1,1004 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101722">
-  <title>Quick Links</title>
+  <meta name="description" content="Friendly, practical computer, website and digital support for individuals and small businesses in Suffolk and online.">
+  <meta name="theme-color" content="#243047">
+  <title>Practical Digital Solutions | Suffolk & Online</title>
+
   <style>
     :root {
-      color-scheme: dark;
-      --page: #0b111a;
-      --panel: rgba(9, 18, 31, .76);
-      --panel-border: rgba(177, 198, 222, .13);
-      --text: #edf3fa;
-      --muted: #9eafc2;
-      --accent: #6bb8ff;
-      --accent-soft: rgba(75, 157, 231, .16);
-      --gap: 12px;
+      --navy: #243047;
+      --navy-2: #182237;
+      --teal: #2f7f83;
+      --teal-dark: #24666a;
+      --cream: #f7f4ee;
+      --white: #ffffff;
+      --ink: #202733;
+      --muted: #5e6878;
+      --line: #dfe4e9;
+      --soft: #eef4f3;
+      --shadow: 0 14px 35px rgba(24, 34, 55, .10);
+      --radius: 16px;
+      --max: 1120px;
     }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      padding: 42px 22px 54px;
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      background-color: #07111f;
-      background-image:
-        linear-gradient(rgba(4, 10, 19, .40), rgba(4, 10, 19, .56)),
-        url("quick-links-background.jpg");
-      background-position: center center;
-      background-size: cover;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
+      color: var(--ink);
+      background: var(--white);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
     }
-    .shell { width: min(1120px, 100%); margin: 0 auto; }
-    header { margin: 0 0 30px; text-align: center; }
-    .eyebrow {
-      margin: 0 0 9px;
-      color: var(--accent);
-      font-size: .72rem;
-      font-weight: 750;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.15rem);
-      line-height: 1.08;
-      letter-spacing: -.045em;
-      font-weight: 760;
-    }
-    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: .98rem; }
-    main { display: grid; gap: 18px; }
-    .section {
-      padding: 20px;
-      border: 1px solid var(--panel-border);
-      border-radius: 17px;
-      background: var(--panel);
-      box-shadow: 0 16px 42px rgba(0,0,0,.18);
-      backdrop-filter: blur(12px);
-    }
-    .section-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 15px;
-      color: #dce8f5;
-      font-size: .82rem;
-      font-weight: 750;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .section-head::before {
-      content: "";
-      width: 4px;
-      height: 17px;
+
+    a { color: inherit; }
+    img { max-width: 100%; height: auto; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #e0a84f;
+      outline-offset: 3px;
       border-radius: 5px;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(107,184,255,.35);
     }
-    .links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: var(--gap);
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      background: var(--white);
+      color: var(--navy);
+      padding: .7rem 1rem;
+      z-index: 1000;
+      border-radius: 0 0 8px 8px;
+      font-weight: 700;
     }
-    a.tile {
+
+    .skip-link:focus { top: 0; }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 18px rgba(0,0,0,.12);
+    }
+
+    .nav {
+      min-height: 72px;
       display: flex;
-      min-height: 60px;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border: 1px solid rgba(172, 197, 224, .15);
-      border-radius: 11px;
-      color: var(--text);
-      background: linear-gradient(135deg, rgba(47, 65, 85, .72), rgba(31, 44, 61, .8));
+      gap: 1rem;
+    }
+
+    .brand {
       text-decoration: none;
-      font-size: .91rem;
-      font-weight: 650;
-      letter-spacing: .005em;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      font-size: 1.1rem;
     }
-    .tile-main { display: flex; min-width: 0; align-items: center; gap: 11px; }
-    .site-icon {
-      display: grid;
-      width: 32px;
-      height: 32px;
-      flex: 0 0 32px;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid rgba(190, 211, 235, .13);
-      border-radius: 9px;
-      background: rgba(235, 244, 255, .96);
-      box-shadow: 0 2px 8px rgba(0,0,0,.12);
-    }
-    .site-icon img { display: block; width: 23px; height: 23px; object-fit: contain; }
-    .tile-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    a.tile::after {
-      content: "↗";
-      color: #829bb5;
-      font-size: .9rem;
+
+    .brand span {
+      display: block;
+      font-size: .76rem;
       font-weight: 500;
-      transition: color .18s ease, transform .18s ease;
+      opacity: .8;
+      letter-spacing: .04em;
+      margin-top: -.15rem;
     }
-    a.tile:hover {
-      transform: translateY(-2px);
-      border-color: rgba(107,184,255,.58);
-      background: linear-gradient(135deg, rgba(53, 83, 112, .9), rgba(34, 54, 76, .95));
-      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      align-items: center;
+      font-size: .95rem;
     }
-    a.tile:hover::after { color: var(--accent); transform: translate(2px,-2px); }
-    a.tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .featured { border-color: rgba(107,184,255,.27); }
-    footer { margin-top: 22px; color: #74879c; text-align: center; font-size: .78rem; }
+
+    .nav-links a {
+      text-decoration: none;
+      opacity: .92;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-cta {
+      background: var(--teal);
+      padding: .55rem .9rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Mobile Menu Styles */
+    .mobile-menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: .5rem;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(47,127,131,.18), transparent 32%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--white);
+      padding: 6.5rem 0 5.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #bde2e1;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 800;
+      font-size: .78rem;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+      letter-spacing: -.025em;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.45rem, 6vw, 4.6rem);
+      margin-bottom: 1.35rem;
+      max-width: 800px;
+    }
+
+    .hero p {
+      color: #e5eaf2;
+      font-size: 1.15rem;
+      max-width: 680px;
+      margin-bottom: 1.8rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: .7rem 1.1rem;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 800;
+      border: 2px solid transparent;
+    }
+
+    .button-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .button-primary:hover { background: var(--teal-dark); }
+
+    .button-secondary {
+      border-color: rgba(255,255,255,.45);
+      color: var(--white);
+    }
+
+    .button-secondary:hover { background: rgba(255,255,255,.08); }
+
+    .hero-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 1.7rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 { font-size: 1.2rem; margin-bottom: .75rem; }
+    .hero-card ul { margin: 0; padding-left: 1.15rem; color: #edf1f6; }
+    .hero-card li + li { margin-top: .55rem; }
+
+    section { padding: 5rem 0; }
+    section.alt { background: var(--cream); }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 2.3rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: .75rem;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .intro-card, .service-card, .price-card, .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 1.6rem;
+    }
+
+    .intro-card h3 { font-size: 1.2rem; margin-bottom: .55rem; }
+    .intro-card p { color: var(--muted); margin: 0; }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .service-card {
+      box-shadow: 0 7px 20px rgba(24,34,55,.05);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: .35rem;
+    }
+
+    .price {
+      color: var(--teal-dark);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: .35rem 0 .8rem;
+    }
+
+    .service-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .service-card li + li { margin-top: .25rem; }
+
+    .highlight {
+      margin-top: 1.4rem;
+      padding: 1.2rem 1.35rem;
+      border-left: 5px solid var(--teal);
+      background: var(--soft);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .highlight strong { color: var(--navy); }
+
+    .price-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      min-width: 100%;
+    }
+
+    th, td {
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  word-break: normal;
+  overflow-wrap: break-word;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-size: .92rem;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td:last-child { font-weight: 800; color: var(--teal-dark);  }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .portfolio-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 7px 20px rgba(24,34,55,.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .portfolio-img-wrap {
+      width: 100%;
+      height: 340px;
+      background: #f0f3f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .portfolio-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .portfolio-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .portfolio-tag {
+      color: var(--teal);
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: .4rem;
+    }
+
+    .portfolio-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: .5rem;
+    }
+
+    .portfolio-content p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: .95rem;
+      flex-grow: 1;
+    }
+
+    .portfolio-link {
+      color: var(--teal-dark);
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .portfolio-link:hover {
+      text-decoration: underline;
+    }
+
+    .promise {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .promise h2 { font-size: 2.1rem; }
+    .promise p { color: #e1e7ef; margin: 0; }
+    .promise ul { margin: 0; padding-left: 1.2rem; color: #e1e7ef; }
+    .promise li + li { margin-top: .5rem; }
+
+    .contact {
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 2rem;
+    }
+
+    .contact-card h2 { font-size: 2rem; }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.4rem 0 0;
+    }
+
+    .contact-list li + li { margin-top: .8rem; }
+
+    .contact-list a {
+      color: var(--teal-dark);
+      font-weight: 750;
+    }
+
+    .small {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--navy-2);
+      color: #dbe1ea;
+      padding: 2rem 0;
+      font-size: .88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer a { color: #dbe1ea; }
+
+    @media (max-width: 850px) {
+      .hero-grid, .promise, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding: 5rem 0 4rem; }
+      .service-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+
+      .portfolio-img-wrap {
+        height: 280px;
+      }
+
+      .mobile-menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy-2);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        border-bottom: 2px solid var(--teal);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: inline-block;
+        text-align: center;
+      }
+    }
+
     @media (max-width: 600px) {
-      body { padding: 30px 14px 38px; }
-      header { margin-bottom: 23px; }
-      .section { padding: 16px; border-radius: 14px; }
-      .links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      a.tile { min-height: 54px; padding: 10px 11px; font-size: .84rem; gap: 8px; }
-      .tile-main { gap: 8px; }
-      .site-icon { width: 29px; height: 29px; flex-basis: 29px; border-radius: 8px; }
-      .site-icon img { width: 21px; height: 21px; }
+      section { padding: 3.7rem 0; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .hero-card { margin-top: .5rem; }
+      .promise { padding: 2rem; }
+      h1 { font-size: 2.65rem; }
+      
+
     }
-    @media (max-width: 360px) {
-      .links { grid-template-columns: 1fr; }
-    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
+
 <body>
-  <div class="shell">
-    <header>
-      <p class="eyebrow">Personal dashboard</p>
-      <h1>Quick Links</h1>
-      <p class="subtitle">Frequently used websites, tools and live information.</p>
-    </header>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <main>
-      <section class="section">
-        <h2 class="section-head">My websites &amp; projects</h2>
-        <div class="links">
-          <a class="tile" href="https://m41c01m-001.github.io/Website-01/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=m41c01m-001.github.io&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">My-Site-01</span></span></a>
-          <a class="tile" href="https://m41c01m-001.github.io/Website-02/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=m41c01m-001.github.io&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">My-Site-02</span></span></a>
-          <a class="tile" href="https://m41c01m-001.github.io/Website-03/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=m41c01m-001.github.io&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">My-Site-03</span></span></a>
-          <a class="tile" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Github</span></span></a>
-          <a class="tile featured" href="https://leezacookviolinist.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=leezacookviolinist.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Leeza-Website</span></span></a>
-          <a class="tile" href="https://rt-english.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=rt-english.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">RT</span></span></a>
-        </div>
-      </section>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Practical Digital and Computer Support home">
+        Practical Digital Solutions
+        <span>Computer • Website • Digital Help</span>
+      </a>
 
-      <section class="section">
-        <h2 class="section-head">Weather, forecasting &amp; Earthquakes</h2>
-        <div class="links">
-          <a class="tile" href="https://app.weatherfront.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=app.weatherfront.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">WeatherFront</span></span></a>
-          <a class="tile" href="https://www.youtube.com/@RyanHallYall/streams" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">RyanHall</span></span></a>
-          <a class="tile" href="https://www.youtube.com/@MaxVelocityWX/streams" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Max-Vel</span></span></a>
-          <a class="tile" href="https://www.youtube.com/user/Suspicious0bservers/videos" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">SpaceWeather</span></span></a>
-          <a class="tile" href="https://www.windy.com/52.123/0.895?clouds,51.737,0.895,8,m:e51agcE" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.windy.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Windy</span></span></a>
-          <a class="tile" href="https://www.netweather.tv/live-weather/radar" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.netweather.tv&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Rain-Radar</span></span></a>
-          <a class="tile" href="https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=services.swpc.noaa.gov&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Aurora</span></span></a>
-          <a class="tile" href="https://earthquake.usgs.gov/earthquakes/map/?extent=-80.47407,-48.51563&amp;extent=80.41571,448.24219&amp;listOnlyShown=true&amp;baseLayer=terrain" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=earthquake.usgs.gov&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Earthquakes</span></span></a>
-        </div>
-      </section>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">☰</button>
 
-      <section class="section">
-        <h2 class="section-head">Live feeds &amp; communication</h2>
-        <div class="links">
-          <a class="tile" href="https://adsb.lol" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=adsb.lol&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">ADSB ✈</span></span></a>
-          <a class="tile" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=web.whatsapp.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">WhatsApp</span></span></a>
-          <a class="tile" href="https://www.youtube.com/@DailyDoseOfInternet/videos" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Daily Dose</span></span></a>
-          <a class="tile" href="https://www.youtube.com/@keshe.foundation/streams" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">KFSSI</span></span></a>
-          <a class="tile" href="https://x.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=x.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">X</span></span></a>
-        </div>
-      </section>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#prices">Prices</a>
+        <a href="#work">What I can do</a>
+        <a class="nav-cta" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
 
-      <section class="section">
-        <h2 class="section-head">Shopping &amp; search</h2>
-        <div class="links">
-          <a class="tile" href="https://www.amazon.co.uk/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.amazon.co.uk&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Amazon</span></span></a>
-          <a class="tile" href="https://start.duckduckgo.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=start.duckduckgo.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Duck</span></span></a>
-          <a class="tile" href="https://yandex.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=yandex.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Yandex</span></span></a>
-          <a class="tile" href="https://www.google.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.google.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Google</span></span></a>
-          <a class="tile" href="https://www.startpage.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.startpage.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Start</span></span></a>
-        </div>
-      </section>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Suffolk & online</span>
+          <h1>Technology shouldn't get in the way of running your business.</h1>
+          <p>
+            Friendly, practical help with computers, websites and the everyday digital jobs
+            that small businesses and individuals don't always have time — or the patience —
+            to sort out themselves.
+          </p>
 
-      <section class="section">
-        <h2 class="section-head">AI &amp; research tools</h2>
-        <div class="links">
-          <a class="tile featured" href="https://chat.openai.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=chat.openai.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">ChatGPT</span></span></a>
-          <a class="tile" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Gemini</span></span></a>
-          <a class="tile" href="https://claude.ai" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Claude</span></span></a>
-          <a class="tile" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=chat.deepseek.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">DeepSeek</span></span></a>
-          <a class="tile" href="https://search.brave.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=search.brave.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Brave</span></span></a>
-          <a class="tile" href="https://start.duckduckgo.com/#chat" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=start.duckduckgo.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Duck</span></span></a>
+          <div class="buttons">
+            <a class="button button-primary" href="#contact">Ask for help</a>
+            <a class="button button-secondary" href="#prices">See prices</a>
+          </div>
         </div>
-      </section>
-    </main>
-    <footer>Quick access · Opens links in a new tab</footer>
-  </div>
+
+        <aside class="hero-card" aria-label="What I help with">
+          <h2>Practical help. No jargon.</h2>
+          <ul>
+            <li>Computer and device problems</li>
+            <li>Website updates and small changes</li>
+            <li>Simple business websites</li>
+            <li>Business cards, flyers and print-ready artwork</li>
+            <li>Online booking and digital admin</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <h2>What I do</h2>
+          <p>
+            I provide straightforward digital support for people who want something
+            sorted without having to become a computer expert themselves.
+          </p>
+        </div>
+
+        <div class="intro-grid">
+          <article class="intro-card">
+            <h3>For small businesses</h3>
+            <p>
+              Keep your website, digital information and printed materials looking
+              professional and up to date — without the cost or complexity of a large agency.
+            </p>
+          </article>
+
+          <article class="intro-card">
+            <h3>For individuals</h3>
+            <p>
+              Get practical help with computers, phones, software, email, printers,
+              files and other everyday technology problems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Services</h2>
+          <p>
+            Most small jobs are straightforward. Where a job is larger, I'll agree
+            the scope and price with you before starting.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Computer & Technology Help</h3>
+            <div class="price">£30 per hour</div>
+            <ul>
+              <li>PC and laptop setup</li>
+              <li>Software installation and configuration</li>
+              <li>Email, printer and Wi-Fi problems</li>
+              <li>Smartphone and tablet assistance</li>
+              <li>File organisation and backups</li>
+              <li>General troubleshooting</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Website Updates</h3>
+            <div class="price">£30 per hour</div>
+            <ul>
+              <li>Change text and images</li>
+              <li>Add events, services or sections</li>
+              <li>Update links and contact information</li>
+              <li>Photograph and media updates</li>
+              <li>Small layout changes</li>
+              <li>General website tidy-ups</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Small Website Changes</h3>
+            <div class="price">From £40</div>
+            <ul>
+              <li>Fixed-price work where the job is clearly defined</li>
+              <li>New sections or service information</li>
+              <li>Events and calendar additions</li>
+              <li>Multiple small amendments</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Simple Business Website</h3>
+            <div class="price">From £400</div>
+            <ul>
+              <li>Modern, mobile-friendly design</li>
+              <li>Home, About and Services sections</li>
+              <li>Gallery and contact information</li>
+              <li>Enquiry/contact form</li>
+              <li>Social-media links</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Website Care</h3>
+            <div class="price">£40 per month</div>
+            <ul>
+              <li>Minor text and image changes</li>
+              <li>Small content updates</li>
+              <li>General website assistance</li>
+              <li>Up to 1 hour of minor changes per month</li>
+              <li>Larger changes quoted separately</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Business Cards & Print Design</h3>
+            <div class="price">From £35</div>
+            <ul>
+              <li>Business card design</li>
+              <li>Flyers, leaflets and posters</li>
+              <li>Professional layout</li>
+              <li>Print-ready artwork supplied</li>
+              <li>Printing charged separately</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Digital Business Support</h3>
+            <div class="price">£30 per hour</div>
+            <ul>
+              <li>Online booking systems</li>
+              <li>Google services</li>
+              <li>Online forms</li>
+              <li>Basic spreadsheets</li>
+              <li>Website and social-media assistance</li>
+              <li>General “How do I do this?” problems</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>Something else?</h3>
+            <div class="price">Just ask</div>
+            <ul>
+              <li>If it's computer-related, I may be able to help.</li>
+              <li>I'll explain what is involved.</li>
+              <li>You'll know the cost before substantial work begins.</li>
+              <li>No complicated quotation process.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="highlight">
+          <strong>No surprise bills.</strong>
+          For small jobs I'll tell you the price before starting. If a job becomes
+          substantially bigger than expected, I'll explain the situation before doing
+          additional work.
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Recent Work & Portfolio</h2>
+          <p>
+            Examples of print-ready designs and live website projects designed and developed for clients.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <!-- Website Example -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/LCW.jpg" alt="Leeza Cook - Violinist and Tutor Website Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Web Design & Build</span>
+              <h3>Leeza Cook - Professional Violinist</h3>
+              <p>A sleek, elegant responsive website created for professional violinist Leeza Cook, highlighting performances, sound clips, and bookings.</p>
+              <a href="https://leezacookviolinist.com/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
+                Visit Website &rarr;
+              </a>
+            </div>
+          </article>
+   
+
+          <!-- Business Card -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/LCBC.jpg" alt="Leeza Cook - Violin Tutor Business Card Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Print Design</span>
+              <h3>Business Card Design</h3>
+              <p>Clean, professional double-sided business card artwork prepared and formatted for high-quality commercial printing.</p>
+            </div>
+          </article>
+
+          <!-- Business Card -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/LCBC-01.jpg" alt="Leeza Cook - Violin Tutor Business Card Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Print Design</span>
+              <h3>Business Card Design</h3>
+              <p>Clean, professional double-sided business card artwork prepared and formatted for high-quality commercial printing.</p>
+            </div>
+          </article>
+
+          <!-- Business Card -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/Business-card-003.jpeg" alt="Terry's Outdoor & Property Maintenance Business Card Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Print Design</span>
+              <h3>Business Card Design</h3>
+              <p>Clean, professional single-sided business card artwork prepared and formatted for high-quality commercial printing.</p>
+            </div>
+          </article>
+          
+          <!-- A6 Leaflet -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/A6-Terry-001e.jpg" alt="Terry's Outdoor and Property Maintenance Services A6 Leaflet Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Print Design</span>
+              <h3>A6 Promotional Leaflet</h3>
+              <p>Eye-catching promotional flyer design for outdoor and property maintenance services, structured with clear service highlights and contact details.</p>
+            </div>
+          </article>
+
+          <!-- Business Card -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/PMC-bus_card.png" alt="Motorhome Cleaning & Valeting Service Business Card Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Print Design</span>
+              <h3>Business Card Design</h3>
+              <p>Clean, professional single-sided business card artwork prepared and formatted for high-quality commercial printing.</p>
+            </div>
+          </article>
+          
+          <!-- A4 Leaflet -->
+          <article class="portfolio-item">
+            <div class="portfolio-img-wrap">
+              <img src="./images/PMC-Flyer-A4.png" alt="Motorhome Cleaning & Valeting Service A4 Leaflet Design" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Print Design</span>
+              <h3>A4 Promotional Poster</h3>
+              <p>Eye-catching promotional flyer design for Motorhome Cleaning & Valeting Service, structured with clear service highlights and contact details.</p>
+            </div>
+          </article>          
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="alt">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Introductory prices</h2>
+          <p>
+            Simple pricing while I build my customer base. Third-party costs such as
+            hosting, domains, printing and paid software are not included unless stated.
+          </p>
+        </div>
+
+        <div class="price-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Introductory price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Computer / technology help</td><td>£30/hour</td></tr>
+              <tr><td>Website updates</td><td>£30/hour</td></tr>
+              <tr><td>Digital business support</td><td>£30/hour</td></tr>
+              <tr><td>Business card design</td><td>From £35</td></tr>
+              <tr><td>Flyer / leaflet / poster design</td><td>From £45</td></tr>
+              <tr><td>Small website changes</td><td>From £40</td></tr>
+              <tr><td>Website maintenance</td><td>£40/month</td></tr>
+              <tr><td>Simple business website</td><td>From £400</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-heading">
+          <h2>What I can help you with</h2>
+          <p>
+            A few examples of the sort of practical work this service is designed for.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <!-- <div class="number">01</div> -->
+            <h3>Websites</h3>
+            <p>
+              Build a simple site for a local business, or keep an existing site
+              updated as services, photographs and information change.
+            </p>
+          </article>
+
+          <article class="portfolio-card">
+            <!-- <div class="number">02</div> -->
+            <h3>Printed materials</h3>
+            <p>
+              Turn your business information into clean, professional business cards,
+              flyers, leaflets or posters ready for printing.
+            </p>
+          </article>
+
+          <article class="portfolio-card">
+            <!-- <div class="number">03</div> -->
+            <h3>Everyday technology</h3>
+            <p>
+              Solve those annoying computer, phone, software, email, printer or
+              online-service problems that keep getting put off.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="promise">
+          <div>
+            <h2>Keep it simple.</h2>
+            <p>
+              You don't need to know the technical terminology. Tell me what you
+              want to achieve, and we'll work out the simplest way to get there.
+            </p>
+          </div>
+          <ul>
+            <li>Clear, straightforward advice</li>
+            <li>Agreed prices for defined jobs</li>
+            <li>No unnecessary technical jargon</li>
+            <li>Practical solutions for real-world problems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h2>Need something sorted?</h2>
+          <p>
+            Tell me what you're trying to do, what isn't working, or what you'd
+            like to improve. For larger jobs, I'll discuss the requirements and
+            agree a price with you before starting.
+          </p>
+
+          <div class="buttons" style="margin-top:1.4rem;">
+            <a class="button button-primary" href="mailto:mb856188@gmail.com?subject=Digital%20Support%20Enquiry">Email me</a>
+            <!-- <a class="button" style="border:2px solid var(--navy); color:var(--navy);" href="tel:+447401374656">Call me</a> -->
+          </div>
+        </div>
+
+        <aside class="contact-card">
+          <h2>Contact</h2>
+          <ul class="contact-list">
+            <li><strong>Email</strong><br><a href="mailto:mb856188@gmail.com">mb856188@gmail.com</a></li>
+            <!-- <li><strong>Telephone</strong><br><a href="tel:+447401374656">07401 374656</a></li> -->
+            <li><strong>Area</strong><br>Suffolk & online</li>
+          </ul>
+          <p class="small" style="margin-top:1.5rem;">
+            Introductory prices are subject to confirmation before work begins.
+          </p>
+        </aside>
+      </div>
+    </section>
+    
+ <section id="booking-calendar" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Availability</span>
+            <h2>Check Availability & Book</h2>
+            <div style="font-weight: 500;">View my live availability below and reserve a date for a consultation.</div>
+            <div style="font-weight: 500;">All final bookings are confirmed via a formal contract.</div>
+        </div>
+        <div class="calendar-container">
+            <div class="responsive-iframe-container">
+            <!-- Google Calendar Appointment Scheduling begin -->
+<iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3vnD4s00fkdYwMQPwWCUYW5WtLarcWc5JghxBsxgD84x_Il1HkwuLleLLu7ZoJGnc7WUyNbm36?gv=true" style="border: 0" width="100%" height="600" frameborder="0"></iframe>
+<!-- end Google Calendar Appointment Scheduling -->
+            </div>
+            <p class="booking-note">
+                Don't see a slot that fits? <a href="mailto:mb856188@gmail.com">Send me an email</a>.
+            </p>
+        </div>
+    </div>
+</section>   
+    
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Practical Digital Solutions</div>
+      <div><a href="#top">Back to top</a></div>
+    </div>
+    <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fm41c01m-001.github.io%2FWebsite-03%2F&label=Visitors%3A+Today+%2F+All+Time&icon=github&color=%23031633&message=&style=plastic&tz=localtime">
+  </footer>
+
+  <script>
+    // Toggle Mobile Navigation Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link on mobile
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
 </body>
 </html>
+
+
